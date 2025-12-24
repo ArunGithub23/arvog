@@ -1,0 +1,45 @@
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid #e2e8f0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #4299e1;
+    box-shadow: 0 8px 25px rgba(66, 153, 225, 0.15);
+    transform: translateY(-2px);
+  }
+
+  &.products { border-left: 4px solid #48bb78; }
+  &.categories { border-left: 4px solid #ed8936; }
+
+  .action-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1a202c;
+  }
+
+  p {
+    margin: 0;
+    color: #718096;
+    text-align: center;
+  }
+}

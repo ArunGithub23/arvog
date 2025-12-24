@@ -1,0 +1,28 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Categories</h1>
+    <a routerLink="/categories/new" class="btn-primary">+ Add Category</a>
+  </div>
+
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories$ | async">
+          <td>{{ category.name }}</td>
+          <td>{{ category.description || 'No description' }}</td>
+          <td>
+            <a [routerLink]="['/categories', category.id]" class="btn-small">Edit</a>
+            <button class="btn-danger" (click)="deleteCategory(category.id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

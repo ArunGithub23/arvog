@@ -1,0 +1,33 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Products</h1>
+    <a routerLink="/products/new" class="btn-primary">+ Add Product</a>
+  </div>
+
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody *ngIf="products$ | async as products">
+  <tr *ngFor="let product of products">
+    <td>{{ product.name }}</td>
+    <td>{{ product.price | currency }}</td>
+    <td>{{ product.stock }}</td>
+    <td>
+      <a [routerLink]="['/products', product.id]" class="btn-small">Edit</a>
+      <button class="btn-danger" (click)="deleteProduct(product.id!)">
+        Delete
+      </button>
+    </td>
+  </tr>
+</tbody>
+
+    </table>
+  </div>
+</div>
